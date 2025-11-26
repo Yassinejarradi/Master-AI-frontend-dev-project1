@@ -1,0 +1,433 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Inter", system-ui, sans-serif;
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  color: #2d3748;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.55);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  background: linear-gradient(90deg, #ff4b2b, #ff416c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.header-actions input,
+.header-actions select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.85rem;
+}
+
+/* MAIN */
+.app-main {
+  padding: 24px 16px 32px;
+}
+
+/* BUTTONS */
+.btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn.small {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+.btn.secondary {
+  background: #fff;
+  border: 1px solid #ddd;
+  color: #333;
+}
+
+.btn:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* ICON BUTTONS */
+.btn-icon {
+  background: #f3f4f6;
+  border: none;
+  padding: 4px 7px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-icon.close {
+  font-size: 1.1rem;
+}
+
+.btn-icon:hover {
+  background: #e5e7eb;
+  transform: scale(1.08);
+}
+
+.btn-icon.delete {
+  color: #e11d48;
+}
+
+.btn-icon.edit {
+  color: #2563eb;
+}
+
+/* KANBAN BOARD */
+.kanban-board {
+  margin: 0 auto;
+  max-width: 1300px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.kanban-column {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(18px);
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.kanban-column h2 {
+  font-size: 1rem;
+}
+
+.kanban-column-body {
+  margin-top: 10px;
+  min-height: 200px;
+}
+
+/* DRAG OVER */
+.kanban-column.drag-over {
+  outline: 3px dashed #6c5ce7;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* PROJECT CARD */
+.project-card {
+  background: #ffffff;
+  padding: 14px 12px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  cursor: grab;
+  transition: 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.project-card.dragging {
+  opacity: 0.75;
+  cursor: grabbing;
+  transform: scale(1.03);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.project-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.project-tag {
+  background: #dbeafe;
+  padding: 3px 8px;
+  color: #1d4ed8;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.project-description {
+  font-size: 0.8rem;
+  color: #4b5563;
+  margin-top: 5px;
+}
+
+/* PROGRESS */
+.progress-bar {
+  height: 8px;
+  background: #edf2f7;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #43e97b, #38f9d7);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* STATUS BADGES */
+.status-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-backlog {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-in_progress {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.status-done {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* FOOTER */
+.project-footer {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.overdue {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+/* ACTIONS */
+.project-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  z-index: 40;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 640px;
+  border-radius: 16px;
+  padding: 14px 16px 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  animation: modalPop 0.25s ease;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.modal-header h2 {
+  font-size: 1.1rem;
+}
+
+.modal-body {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Modal animation */
+@keyframes modalPop {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* FORM */
+.form-group {
+  margin-bottom: 10px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 3px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e0;
+  font-size: 0.85rem;
+}
+
+.form-group textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+/* TASKS IN MODAL */
+.tasks-section {
+  margin-top: 10px;
+}
+
+.tasks-section h3 {
+  font-size: 0.95rem;
+}
+
+.tasks-hint {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.task-input-row {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.task-input-row input {
+  flex: 1;
+}
+
+.modal-task-list {
+  list-style: none;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.modal-task-item {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-task-title {
+  font-size: 0.8rem;
+}
+
+.modal-task-title.done {
+  text-decoration: line-through;
+  color: #16a34a;
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .kanban-board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+}
